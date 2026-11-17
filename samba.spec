@@ -8,7 +8,7 @@
 #
 # Conditional build:
 %bcond_without	ads		# ActiveDirectory support
-%bcond_without	ceph		# Ceph (RADOS) storage support
+%bcond_with	ceph		# Ceph (RADOS) storage support
 %bcond_without	cups		# CUPS support
 %bcond_without	glusterfs	# GlusterFS storage support
 %bcond_without	ldap		# LDAP support
@@ -27,7 +27,7 @@
 %bcond_without	lmdb		# LMDB module in ldb (64-bit only)
 
 %define		ver		4.25.1
-%define		rel		1
+%define		rel		2
 %define		ldb_ver		2.11.0
 %define		ldb_rel		%{ver}.%{rel}
 

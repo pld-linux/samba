@@ -26,15 +26,15 @@
 %bcond_with	replace
 %bcond_without	lmdb		# LMDB module in ldb (64-bit only)
 
-%define		ver		4.25.1
-%define		rel		2
+%define		ver		4.25.2
+%define		rel		1
 %define		ldb_ver		2.11.0
 %define		ldb_rel		%{ver}.%{rel}
 
 %if %{with system_libs}
 %define		talloc_ver	2:2.5.0
 %define		tdb_ver		2:1.4.15
-%define		tevent_ver	0.17.2
+%define		tevent_ver	0.17.4
 %endif
 
 # dmapi-devel with xfsprogs-devel >= 4.11(?) needs largefile (64bit off_t) that isn't detected properly
@@ -57,7 +57,7 @@ Epoch:		1
 License:	GPL v3
 Group:		Networking/Daemons
 Source0:	https://download.samba.org/pub/samba/stable/%{name}-%{version}.tar.gz
-# Source0-md5:	eec74b88b3d8aa455ee860d30ec21b2e
+# Source0-md5:	b99d3506b017d74499eea217a6c02aa2
 Source1:	smb.init
 Source2:	samba.pamd
 Source4:	samba.sysconfig

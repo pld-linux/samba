@@ -97,7 +97,7 @@ BuildRequires:	flex
 %{?with_fam:BuildRequires:	gamin-devel}
 BuildRequires:	gettext-tools
 BuildRequires:	glib2-devel >= 2.0
-# new features up to 7.9
+# new features up to 7.11
 %{?with_glusterfs:BuildRequires:	glusterfs-devel >= 4}
 BuildRequires:	gnutls-devel >= 3.6.13
 BuildRequires:	gpgme-devel
@@ -708,23 +708,30 @@ CPPFLAGS="${CPPFLAGS:-%rpmcppflags}" \
 	--with-pammodulesdir=/%{_lib}/security \
 	--with-lockdir=/var/lib/samba \
 	--with-privatedir=%{_sysconfdir}/samba \
-	--disable-rpath \
-	--disable-rpath-install \
 	--builtin-libraries=%{?with_replace:replace,}ccan%{?xxxx:,samba-cluster-support} \
 	--bundled-libraries=NONE,iniparser,%{!?with_system_libs:talloc,tdb,tevent,pytalloc,pytalloc-util,pytdb,pytevent},%{!?with_system_heimdal:roken,wind,hx509,asn1,heimbase,hcrypto,krb5,gssapi,heimntlm,hdb,kdc,com_err,compile_et,asn1_compile},libquic \
 	--private-libraries='!ldb' \
 	--with-shared-modules=idmap_ad,idmap_adex,idmap_hash,idmap_ldap,idmap_rid,idmap_tdb2,auth_samba4,vfs_dfs_samba4 \
-	--with-cluster-support \
-	--with-acl-support \
-	--with%{!?with_ads:out}-ads \
-	%{?with_ctdb_pcp:--enable-pmda} \
+	%{__enable_disable avahi} \
+	%{__enable_disable ceph cephfs} \
+	%{__enable_disable ceph cephrgw} \
+	--enable-cups \
+	%{__enable_disable glusterfs} \
+	--enable-iprint \
+	--disable-rpath \
+	--disable-rpath-install \
+	--enable-spotlight \
 	--with-automount \
-	--with%{!?with_dmapi:out}-dmapi \
-	--with%{!?with_fam:out}-fam \
+	--with-acl-support \
+	%{__with_without ads} \
+	--with-cluster-support \
+	%{__with_without dmapi} \
+	%{__with_without fam} \
 	--with-iconv \
-	--with%{!?with_ldap:out}-ldap \
-	--with%{!?with_lttng:out}-lttng \
+	%{__with_without ldap} \
+	%{__with_without lttng} \
 	--with-pam \
+	%{?with_ctdb_pcp:--enable-pmda} \
 	--with-quotas \
 	--with-regedit \
 	--with-sendfile-support \
@@ -739,12 +746,7 @@ CPPFLAGS="${CPPFLAGS:-%rpmcppflags}" \
 %endif
 	--with-utmp \
 	--with-winbind \
-	--with%{!?with_winexe:out}-winexe \
-	--%{?with_avahi:en}%{!?with_avahi:dis}able-avahi \
-	--enable-cups \
-	%{__enable_disable glusterfs} \
-	--enable-iprint \
-	--enable-spotlight
+	%{__with_without winexe}
 
 %{__make} V=1
 
@@ -753,6 +755,7 @@ CPPFLAGS="${CPPFLAGS:-%rpmcppflags}" \
 cd pidl
 %{__perl} Makefile.PL \
 	INSTALLDIRS=vendor
+
 %{__make}
 
 %install
@@ -821,10 +824,6 @@ cp -p examples/LDAP/samba.schema $RPM_BUILD_ROOT%{schemadir}
 # remove man pages for not installed commands
 %{__rm} $RPM_BUILD_ROOT%{_mandir}/man1/log2pcap.1*
 %{__rm} $RPM_BUILD_ROOT%{_mandir}/man7/traffic_{learner,replay}.7*
-#%{__rm} $RPM_BUILD_ROOT%{_mandir}/man8/vfs_cacheprime.8*
-#%{__rm} $RPM_BUILD_ROOT%{_mandir}/man8/vfs_gpfs.8*
-#%{__rm} $RPM_BUILD_ROOT%{_mandir}/man8/vfs_prealloc.8*
-#%{__rm} $RPM_BUILD_ROOT%{_mandir}/man8/vfs_tsmsm.8*
 
 %py3_comp $RPM_BUILD_ROOT%{py3_sitedir}
 %py3_ocomp $RPM_BUILD_ROOT%{py3_sitedir}

@@ -172,17 +172,17 @@ BuildRequires:	tevent-devel >= %{tevent_ver}
 # incompatible prototypes; bundled lib/replace/replace.h includes both headers
 BuildConflicts:	setproctitle-devel
 Requires(post,preun):	/sbin/chkconfig
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 # for samba_{dnsupdate,kcc,spnupdate,upgradedns} scripts
 Requires:	logrotate >= 3.7-4
-Requires:	pam >= 0.99.8.1
-Requires:	python3-samba = %{epoch}:%{version}-%{release}
+Requires:	pam%{?_isa} >= 0.99.8.1
+Requires:	python3-samba%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	rc-scripts >= 0.4.0.12
 Requires:	setup >= 2.4.6-7
 Requires:	systemd-units >= 38
 # smbd links with libcups
-%{?with_cups:Requires:	cups-lib >= 1:1.2.0}
+%{?with_cups:Requires:	cups-lib%{?_isa} >= 1:1.2.0}
 Obsoletes:	samba-doc-html < 1:4
 Obsoletes:	samba-doc-pdf < 1:4
 Obsoletes:	samba-pdb-xml < 3.0.23
@@ -247,8 +247,8 @@ haseł w standardzie MS i zarządzania bazą WINS.
 Summary:	VFS module to host shares on Ceph file system
 Summary(pl.UTF-8):	Moduł VFS do serwowania zasobów z systemu plików Ceph
 Group:		Networking/Daemons
-Requires:	%{name} = %{epoch}:%{version}-%{release}
-Requires:	ceph-libs >= 11
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	ceph-libs%{?_isa} >= 11
 
 %description vfs-ceph
 VFS module to host shares on Ceph file system.
@@ -267,7 +267,7 @@ przez jądro lub FUSE.
 Summary:	VFS module to host shares on GlusterFS file system
 Summary(pl.UTF-8):	Moduł VFS do serwowania zasobów z systemu plików GlusterFS
 Group:		Networking/Daemons
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description vfs-glusterfs
 VFS module to host shares on GlusterFS file system.
@@ -279,9 +279,9 @@ Moduł VFS do serwowania zasobów z systemu plików GlusterFS.
 Summary:	Files used by both Samba servers and clients
 Summary(pl.UTF-8):	Pliki używane przez serwer i klientów Samby
 Group:		Networking/Daemons
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 # for samba-tool script
-Requires:	python3-samba = %{epoch}:%{version}-%{release}
+Requires:	python3-samba%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	samba3-common < 1:4.1.4-3
 Obsoletes:	samba4-common < 1:4.1.4-3
 
@@ -297,10 +297,10 @@ klientów Samby.
 Summary:	Samba client programs
 Summary(pl.UTF-8):	Klienci serwera Samba
 Group:		Applications/Networking
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
-%{?with_system_heimdal:Requires:	heimdal-libs >= 1.5.3-1}
-Requires:	libsmbclient = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
+%{?with_system_heimdal:Requires:	heimdal-libs%{?_isa} >= 1.5.3-1}
+Requires:	libsmbclient%{?_isa} = %{epoch}:%{version}-%{release}
 Suggests:	cifs-utils
 Obsoletes:	samba3-client < 1:4.1.4-3
 Obsoletes:	samba4-client < 1:4.1.4-3
@@ -322,8 +322,8 @@ Summary(pl.UTF-8):	Demon samba-winbind, narzędzia i dokumentacja
 Group:		Networking/Daemons
 Requires(post,preun):	/sbin/chkconfig
 Requires(post,preun,postun):	systemd-units >= 38
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	systemd-units >= 38
 Obsoletes:	samba3-winbind < 1:4.1.4-3
 Obsoletes:	samba4-winbind < 1:4.1.4-3
@@ -343,7 +343,7 @@ Windows lub Samba.
 Summary:	CUPS backend for printing to SMB printers
 Summary(pl.UTF-8):	Backend CUPS-a drukujący na drukarkach SMB
 Group:		Applications/Printing
-Requires:	%{name}-client = %{epoch}:%{version}-%{release}
+Requires:	%{name}-client%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	cups >= 1:1.2.0
 Obsoletes:	cups-backend-smb3 < 1:4.1.4-3
 
@@ -357,8 +357,8 @@ Backend CUPS-a drukujący na drukarkach SMB.
 Summary:	Name Service Switch service for WINS
 Summary(pl.UTF-8):	Usługa Name Service Switch dla WINS
 Group:		Base
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	nss_wins3 < 1:4.1.4-3
 
 %description -n nss_wins
@@ -373,7 +373,7 @@ IP.
 Summary:	A utility for retrieving files using the SMB protocol
 Summary(pl.UTF-8):	Narzędzie do pobierania plików protokołem SMB
 Group:		Applications/Networking
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	smbget3 < 1:4.1.4-3
 
 %description -n smbget
@@ -387,13 +387,13 @@ używanym w sieciach MS Windows.
 Summary:	Samba shared libraries
 Summary(pl.UTF-8):	Biblioteki współdzielone Samby
 Group:		Libraries
-Requires:	gnutls >= 3.6.13
-Requires:	ldb = %{epoch}:%{ldb_ver}-%{ldb_rel}
-Requires:	ngtcp2-crypto-gnutls >= 1.12.0
+Requires:	gnutls%{?_isa} >= 3.6.13
+Requires:	ldb%{?_isa} = %{epoch}:%{ldb_ver}-%{ldb_rel}
+Requires:	ngtcp2-crypto-gnutls%{?_isa} >= 1.12.0
 %if %{with system_libs}
-Requires:	talloc >= %{talloc_ver}
-Requires:	tdb >= %{tdb_ver}
-Requires:	tevent >= %{tevent_ver}
+Requires:	talloc%{?_isa} >= %{talloc_ver}
+Requires:	tdb%{?_isa} >= %{tdb_ver}
+Requires:	tevent%{?_isa} >= %{tevent_ver}
 %endif
 # samba 4.11+ dropped support for python2
 Obsoletes:	python-samba < 1:4.11
@@ -409,7 +409,7 @@ Biblioteki współdzielone Samby.
 Summary:	Header files for Samba
 Summary(pl.UTF-8):	Pliki nagłówkowe Samby
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	samba3-devel < 1:4.1.4-3
 Obsoletes:	samba4-devel < 1:4.1.4-3
 
@@ -437,16 +437,16 @@ Sambę oraz Wiresharka to analizy IDL i podobnych protokołów.
 Summary:	Samba modules for Python 3
 Summary(pl.UTF-8):	Moduły Samby dla Pythona 3
 Group:		Development/Languages/Python
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	python3 >= 1:3.6
 Requires:	python3-dns
 Requires:	python3-iso8601
-Requires:	python3-ldb = %{epoch}:%{ldb_ver}-%{ldb_rel}
+Requires:	python3-ldb%{?_isa} = %{epoch}:%{ldb_ver}-%{ldb_rel}
 Requires:	python3-modules >= 1:3.5
 %if %{with system_libs}
-Requires:	python3-talloc >= %{talloc_ver}
-Requires:	python3-tevent >= %{tevent_ver}
+Requires:	python3-talloc%{?_isa} >= %{talloc_ver}
+Requires:	python3-tevent%{?_isa} >= %{tevent_ver}
 %endif
 
 %description -n python3-samba
@@ -459,10 +459,10 @@ Moduły Samby dla Pythona 3.
 Summary:	Testing tools for Samba servers and clients
 Summary(pl.UTF-8):	Narzędzia testowe dla serwerów i klientów Samby
 Group:		Applications/System
-Requires:	%{name} = %{epoch}:%{version}-%{release}
-Requires:	%{name}-common = %{epoch}:%{version}-%{release}
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
-Requires:	%{name}-winbind = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-common%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-winbind%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	samba4-test < 1:4.1.4-3
 Obsoletes:	samba4-test-devel < 1:4.1.4-3
 Obsoletes:	samba-test-devel < 1:4.5.1-3
@@ -478,7 +478,7 @@ Narzędzia testowe dla serwerów i klientów Samby.
 Summary:	libsmbclient and libwbclient - Samba client libraries
 Summary(pl.UTF-8):	libsmbclient i libwbclient - biblioteki klienckie Samby
 Group:		Libraries
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	samba3-libsmbclient < 1:4.1.4-3
 
 %description -n libsmbclient
@@ -493,7 +493,7 @@ klienta Samby.
 Summary:	Development files for Samba client libraries
 Summary(pl.UTF-8):	Pliki programistyczne bibliotek klienta Samby
 Group:		Development/Libraries
-Requires:	libsmbclient = %{epoch}:%{version}-%{release}
+Requires:	libsmbclient%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	libsmbclient-static < 1:4
 Obsoletes:	samba3-libsmbclient-devel < 1:4.1.4-3
 
@@ -525,7 +525,7 @@ Group:		Daemons
 URL:		http://ctdb.samba.org/
 Requires(post,preun,postun):	systemd-units
 Requires(post):	/bin/systemd-tmpfiles
-Requires:	%{name}-libs = %{epoch}:%{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	coreutils
 Requires:	fileutils
 # for ps and killall
@@ -579,11 +579,11 @@ Summary(pl.UTF-8):	Wbudowana baza danych podobna do LDAP
 Version:	%{ldb_ver}
 Release:	%{ldb_rel}
 Group:		Libraries
-%{?with_lmdb:Requires:	lmdb-libs >= 0.9.16}
-Requires:	talloc >= %{talloc_ver}
-Requires:	tdb >= %{tdb_ver}
-Requires:	tevent >= %{tevent_ver}
-Requires:	popt >= 1.6
+%{?with_lmdb:Requires:	lmdb-libs%{?_isa} >= 0.9.16}
+Requires:	talloc%{?_isa} >= %{talloc_ver}
+Requires:	tdb%{?_isa} >= %{tdb_ver}
+Requires:	tevent%{?_isa} >= %{tevent_ver}
+Requires:	popt%{?_isa} >= 1.6
 Provides:	libldb = %{epoch}:%{version}-%{release}
 Obsoletes:	libldb < 1.1.0-3
 # ldb 1.6+ dropped python2 support
@@ -605,7 +605,7 @@ Summary(pl.UTF-8):	Narzędzia do zarządzania plikami LDB
 Version:	%{ldb_ver}
 Release:	%{ldb_rel}
 Group:		Applications/Databases
-Requires:	ldb = %{epoch}:%{ldb_ver}-%{ldb_rel}
+Requires:	ldb%{?_isa} = %{epoch}:%{ldb_ver}-%{ldb_rel}
 
 %description -n ldb-tools
 Tools to manage LDB files.
@@ -619,10 +619,10 @@ Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki LDB
 Version:	%{ldb_ver}
 Release:	%{ldb_rel}
 Group:		Development/Libraries
-Requires:	ldb = %{epoch}:%{ldb_ver}-%{ldb_rel}
-Requires:	talloc-devel >= %{talloc_ver}
-Requires:	tdb-devel >= %{tdb_ver}
-Requires:	tevent-devel >= %{tevent_ver}
+Requires:	ldb%{?_isa} = %{epoch}:%{ldb_ver}-%{ldb_rel}
+Requires:	talloc-devel%{?_isa} >= %{talloc_ver}
+Requires:	tdb-devel%{?_isa} >= %{tdb_ver}
+Requires:	tevent-devel%{?_isa} >= %{tevent_ver}
 Provides:	libldb-devel = %{epoch}:%{version}-%{release}
 Obsoletes:	libldb-devel < 1.1.0-3
 
@@ -640,8 +640,8 @@ Summary(pl.UTF-8):	Wiązania Pythona 3 do biblioteki LDB
 Version:	%{ldb_ver}
 Release:	%{ldb_rel}
 Group:		Libraries/Python
-Requires:	ldb = %{epoch}:%{ldb_ver}-%{ldb_rel}
-Requires:	python3-tdb >= %{tdb_ver}
+Requires:	ldb%{?_isa} = %{epoch}:%{ldb_ver}-%{ldb_rel}
+Requires:	python3-tdb%{?_isa} >= %{tdb_ver}
 Obsoletes:	pyldb < 1.1.0-1
 Obsoletes:	python3-ldb-devel < 2.10.0
 
@@ -1005,131 +1005,130 @@ fi
 %attr(755,root,root) %{_sbindir}/samba_upgradedns
 %attr(755,root,root) %{_sbindir}/smbd
 %dir %{_libdir}/samba/bind9
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_10.so
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_11.so
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_12.so
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_14.so
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_16.so
-%attr(755,root,root) %{_libdir}/samba/bind9/dlz_bind9_18.so
+%{_libdir}/samba/bind9/dlz_bind9_10.so
+%{_libdir}/samba/bind9/dlz_bind9_11.so
+%{_libdir}/samba/bind9/dlz_bind9_12.so
+%{_libdir}/samba/bind9/dlz_bind9_14.so
+%{_libdir}/samba/bind9/dlz_bind9_16.so
+%{_libdir}/samba/bind9/dlz_bind9_18.so
 %dir %{_libdir}/samba/gensec
-%attr(755,root,root) %{_libdir}/samba/gensec/krb5.so
+%{_libdir}/samba/gensec/krb5.so
 %if %{with system_heimdal}
 %dir %{_libdir}/samba/hdb
-%attr(755,root,root) %{_libdir}/samba/hdb/hdb_samba4.so
+%{_libdir}/samba/hdb/hdb_samba4.so
 %endif
 %dir %{_libdir}/samba/krb5
-%attr(755,root,root) %{_libdir}/samba/krb5/async_dns_krb5_locator.so
+%{_libdir}/samba/krb5/async_dns_krb5_locator.so
 %dir %{_libdir}/samba/ldb
-%attr(755,root,root) %{_libdir}/samba/ldb/aclread.so
-%attr(755,root,root) %{_libdir}/samba/ldb/acl.so
-%attr(755,root,root) %{_libdir}/samba/ldb/anr.so
-%attr(755,root,root) %{_libdir}/samba/ldb/audit_log.so
-%attr(755,root,root) %{_libdir}/samba/ldb/count_attrs.so
-%attr(755,root,root) %{_libdir}/samba/ldb/descriptor.so
-%attr(755,root,root) %{_libdir}/samba/ldb/dirsync.so
-%attr(755,root,root) %{_libdir}/samba/ldb/dns_notify.so
-%attr(755,root,root) %{_libdir}/samba/ldb/dsdb_notification.so
-%attr(755,root,root) %{_libdir}/samba/ldb/encrypted_secrets.so
-%attr(755,root,root) %{_libdir}/samba/ldb/extended_dn_in.so
-%attr(755,root,root) %{_libdir}/samba/ldb/extended_dn_out.so
-%attr(755,root,root) %{_libdir}/samba/ldb/extended_dn_store.so
-%attr(755,root,root) %{_libdir}/samba/ldb/group_audit_log.so
-%attr(755,root,root) %{_libdir}/samba/ldb/ildap.so
-%attr(755,root,root) %{_libdir}/samba/ldb/instancetype.so
-%attr(755,root,root) %{_libdir}/samba/ldb/lazy_commit.so
-%attr(755,root,root) %{_libdir}/samba/ldb/ldbsamba_extensions.so
-%attr(755,root,root) %{_libdir}/samba/ldb/linked_attributes.so
-%attr(755,root,root) %{_libdir}/samba/ldb/new_partition.so
-%attr(755,root,root) %{_libdir}/samba/ldb/objectclass_attrs.so
-%attr(755,root,root) %{_libdir}/samba/ldb/objectclass.so
-%attr(755,root,root) %{_libdir}/samba/ldb/objectguid.so
-%attr(755,root,root) %{_libdir}/samba/ldb/operational.so
-%attr(755,root,root) %{_libdir}/samba/ldb/paged_results.so
-%attr(755,root,root) %{_libdir}/samba/ldb/partition.so
-%attr(755,root,root) %{_libdir}/samba/ldb/password_hash.so
-%attr(755,root,root) %{_libdir}/samba/ldb/ranged_results.so
-%attr(755,root,root) %{_libdir}/samba/ldb/repl_meta_data.so
-%attr(755,root,root) %{_libdir}/samba/ldb/resolve_oids.so
-%attr(755,root,root) %{_libdir}/samba/ldb/rootdse.so
-%attr(755,root,root) %{_libdir}/samba/ldb/samba3sam.so
-%attr(755,root,root) %{_libdir}/samba/ldb/samba3sid.so
-%attr(755,root,root) %{_libdir}/samba/ldb/samba_dsdb.so
-%attr(755,root,root) %{_libdir}/samba/ldb/samba_secrets.so
-%attr(755,root,root) %{_libdir}/samba/ldb/samldb.so
-%attr(755,root,root) %{_libdir}/samba/ldb/schema_data.so
-%attr(755,root,root) %{_libdir}/samba/ldb/schema_load.so
-%attr(755,root,root) %{_libdir}/samba/ldb/secrets_tdb_sync.so
-%attr(755,root,root) %{_libdir}/samba/ldb/show_deleted.so
-%attr(755,root,root) %{_libdir}/samba/ldb/subtree_delete.so
-%attr(755,root,root) %{_libdir}/samba/ldb/subtree_rename.so
-%attr(755,root,root) %{_libdir}/samba/ldb/tombstone_reanimate.so
-%attr(755,root,root) %{_libdir}/samba/ldb/unique_object_sids.so
-%attr(755,root,root) %{_libdir}/samba/ldb/update_keytab.so
-%attr(755,root,root) %{_libdir}/samba/ldb/vlv.so
-%attr(755,root,root) %{_libdir}/samba/ldb/wins_ldb.so
+%{_libdir}/samba/ldb/aclread.so
+%{_libdir}/samba/ldb/acl.so
+%{_libdir}/samba/ldb/anr.so
+%{_libdir}/samba/ldb/audit_log.so
+%{_libdir}/samba/ldb/count_attrs.so
+%{_libdir}/samba/ldb/descriptor.so
+%{_libdir}/samba/ldb/dirsync.so
+%{_libdir}/samba/ldb/dns_notify.so
+%{_libdir}/samba/ldb/dsdb_notification.so
+%{_libdir}/samba/ldb/encrypted_secrets.so
+%{_libdir}/samba/ldb/extended_dn_in.so
+%{_libdir}/samba/ldb/extended_dn_out.so
+%{_libdir}/samba/ldb/extended_dn_store.so
+%{_libdir}/samba/ldb/group_audit_log.so
+%{_libdir}/samba/ldb/ildap.so
+%{_libdir}/samba/ldb/instancetype.so
+%{_libdir}/samba/ldb/lazy_commit.so
+%{_libdir}/samba/ldb/ldbsamba_extensions.so
+%{_libdir}/samba/ldb/linked_attributes.so
+%{_libdir}/samba/ldb/new_partition.so
+%{_libdir}/samba/ldb/objectclass_attrs.so
+%{_libdir}/samba/ldb/objectclass.so
+%{_libdir}/samba/ldb/objectguid.so
+%{_libdir}/samba/ldb/operational.so
+%{_libdir}/samba/ldb/paged_results.so
+%{_libdir}/samba/ldb/partition.so
+%{_libdir}/samba/ldb/password_hash.so
+%{_libdir}/samba/ldb/ranged_results.so
+%{_libdir}/samba/ldb/repl_meta_data.so
+%{_libdir}/samba/ldb/resolve_oids.so
+%{_libdir}/samba/ldb/rootdse.so
+%{_libdir}/samba/ldb/samba3sam.so
+%{_libdir}/samba/ldb/samba3sid.so
+%{_libdir}/samba/ldb/samba_dsdb.so
+%{_libdir}/samba/ldb/samba_secrets.so
+%{_libdir}/samba/ldb/samldb.so
+%{_libdir}/samba/ldb/schema_data.so
+%{_libdir}/samba/ldb/schema_load.so
+%{_libdir}/samba/ldb/secrets_tdb_sync.so
+%{_libdir}/samba/ldb/show_deleted.so
+%{_libdir}/samba/ldb/subtree_delete.so
+%{_libdir}/samba/ldb/subtree_rename.so
+%{_libdir}/samba/ldb/tombstone_reanimate.so
+%{_libdir}/samba/ldb/unique_object_sids.so
+%{_libdir}/samba/ldb/update_keytab.so
+%{_libdir}/samba/ldb/vlv.so
+%{_libdir}/samba/ldb/wins_ldb.so
 %dir %{_libdir}/samba/process_model
-%attr(755,root,root) %{_libdir}/samba/process_model/prefork.so
-%attr(755,root,root) %{_libdir}/samba/process_model/standard.so
+%{_libdir}/samba/process_model/prefork.so
+%{_libdir}/samba/process_model/standard.so
 %dir %{_libdir}/samba/service
-%attr(755,root,root) %{_libdir}/samba/service/cldap.so
-%attr(755,root,root) %{_libdir}/samba/service/dcerpc.so
-%attr(755,root,root) %{_libdir}/samba/service/dns.so
-%attr(755,root,root) %{_libdir}/samba/service/dns_update.so
-%attr(755,root,root) %{_libdir}/samba/service/drepl.so
-%attr(755,root,root) %{_libdir}/samba/service/ft_scanner.so
-%attr(755,root,root) %{_libdir}/samba/service/kcc.so
-%attr(755,root,root) %{_libdir}/samba/service/kdc.so
-%attr(755,root,root) %{_libdir}/samba/service/ldap.so
-%attr(755,root,root) %{_libdir}/samba/service/nbtd.so
-%attr(755,root,root) %{_libdir}/samba/service/ntp_signd.so
-%attr(755,root,root) %{_libdir}/samba/service/s3fs.so
-%attr(755,root,root) %{_libdir}/samba/service/winbindd.so
-%attr(755,root,root) %{_libdir}/samba/service/wrepl.so
+%{_libdir}/samba/service/cldap.so
+%{_libdir}/samba/service/dcerpc.so
+%{_libdir}/samba/service/dns.so
+%{_libdir}/samba/service/dns_update.so
+%{_libdir}/samba/service/drepl.so
+%{_libdir}/samba/service/ft_scanner.so
+%{_libdir}/samba/service/kcc.so
+%{_libdir}/samba/service/kdc.so
+%{_libdir}/samba/service/ldap.so
+%{_libdir}/samba/service/nbtd.so
+%{_libdir}/samba/service/ntp_signd.so
+%{_libdir}/samba/service/s3fs.so
+%{_libdir}/samba/service/winbindd.so
+%{_libdir}/samba/service/wrepl.so
 %dir %{_libdir}/samba/vfs
-%attr(755,root,root) %{_libdir}/samba/vfs/acl_tdb.so
-%attr(755,root,root) %{_libdir}/samba/vfs/acl_xattr.so
-%attr(755,root,root) %{_libdir}/samba/vfs/aio_fork.so
-%attr(755,root,root) %{_libdir}/samba/vfs/aio_pthread.so
-%attr(755,root,root) %{_libdir}/samba/vfs/aio_ratelimit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/audit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/btrfs.so
-%attr(755,root,root) %{_libdir}/samba/vfs/cap.so
-%attr(755,root,root) %{_libdir}/samba/vfs/catia.so
-%{?with_ceph:%attr(755,root,root) %{_libdir}/samba/vfs/ceph_snapshots.so}
-%attr(755,root,root) %{_libdir}/samba/vfs/commit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/crossrename.so
-%attr(755,root,root) %{_libdir}/samba/vfs/default_quota.so
-%attr(755,root,root) %{_libdir}/samba/vfs/dfs_samba4.so
-%attr(755,root,root) %{_libdir}/samba/vfs/dirsort.so
-%attr(755,root,root) %{_libdir}/samba/vfs/expand_msdfs.so
-%attr(755,root,root) %{_libdir}/samba/vfs/extd_audit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/fake_perms.so
-%attr(755,root,root) %{_libdir}/samba/vfs/fileid.so
-%attr(755,root,root) %{_libdir}/samba/vfs/fruit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/full_audit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/gpfs.so
-%attr(755,root,root) %{_libdir}/samba/vfs/io_uring.so
-%attr(755,root,root) %{_libdir}/samba/vfs/linux_xfs_sgid.so
-%attr(755,root,root) %{_libdir}/samba/vfs/media_harmony.so
-%attr(755,root,root) %{_libdir}/samba/vfs/offline.so
-%attr(755,root,root) %{_libdir}/samba/vfs/posix_eadb.so
-%attr(755,root,root) %{_libdir}/samba/vfs/preopen.so
-%attr(755,root,root) %{_libdir}/samba/vfs/readahead.so
-%attr(755,root,root) %{_libdir}/samba/vfs/readonly.so
-%attr(755,root,root) %{_libdir}/samba/vfs/recycle.so
-%attr(755,root,root) %{_libdir}/samba/vfs/snapper.so
-%attr(755,root,root) %{_libdir}/samba/vfs/shadow_copy2.so
-%attr(755,root,root) %{_libdir}/samba/vfs/shadow_copy.so
-%attr(755,root,root) %{_libdir}/samba/vfs/shell_snap.so
-%attr(755,root,root) %{_libdir}/samba/vfs/streams_depot.so
-%attr(755,root,root) %{_libdir}/samba/vfs/streams_xattr.so
-%attr(755,root,root) %{_libdir}/samba/vfs/syncops.so
-%attr(755,root,root) %{_libdir}/samba/vfs/time_audit.so
-%attr(755,root,root) %{_libdir}/samba/vfs/unityed_media.so
-%attr(755,root,root) %{_libdir}/samba/vfs/virusfilter.so
-%attr(755,root,root) %{_libdir}/samba/vfs/widelinks.so
-%attr(755,root,root) %{_libdir}/samba/vfs/worm.so
-%attr(755,root,root) %{_libdir}/samba/vfs/xattr_tdb.so
+%{_libdir}/samba/vfs/acl_tdb.so
+%{_libdir}/samba/vfs/acl_xattr.so
+%{_libdir}/samba/vfs/aio_fork.so
+%{_libdir}/samba/vfs/aio_pthread.so
+%{_libdir}/samba/vfs/aio_ratelimit.so
+%{_libdir}/samba/vfs/audit.so
+%{_libdir}/samba/vfs/btrfs.so
+%{_libdir}/samba/vfs/cap.so
+%{_libdir}/samba/vfs/catia.so
+%{_libdir}/samba/vfs/commit.so
+%{_libdir}/samba/vfs/crossrename.so
+%{_libdir}/samba/vfs/default_quota.so
+%{_libdir}/samba/vfs/dfs_samba4.so
+%{_libdir}/samba/vfs/dirsort.so
+%{_libdir}/samba/vfs/expand_msdfs.so
+%{_libdir}/samba/vfs/extd_audit.so
+%{_libdir}/samba/vfs/fake_perms.so
+%{_libdir}/samba/vfs/fileid.so
+%{_libdir}/samba/vfs/fruit.so
+%{_libdir}/samba/vfs/full_audit.so
+%{_libdir}/samba/vfs/gpfs.so
+%{_libdir}/samba/vfs/io_uring.so
+%{_libdir}/samba/vfs/linux_xfs_sgid.so
+%{_libdir}/samba/vfs/media_harmony.so
+%{_libdir}/samba/vfs/offline.so
+%{_libdir}/samba/vfs/posix_eadb.so
+%{_libdir}/samba/vfs/preopen.so
+%{_libdir}/samba/vfs/readahead.so
+%{_libdir}/samba/vfs/readonly.so
+%{_libdir}/samba/vfs/recycle.so
+%{_libdir}/samba/vfs/snapper.so
+%{_libdir}/samba/vfs/shadow_copy2.so
+%{_libdir}/samba/vfs/shadow_copy.so
+%{_libdir}/samba/vfs/shell_snap.so
+%{_libdir}/samba/vfs/streams_depot.so
+%{_libdir}/samba/vfs/streams_xattr.so
+%{_libdir}/samba/vfs/syncops.so
+%{_libdir}/samba/vfs/time_audit.so
+%{_libdir}/samba/vfs/unityed_media.so
+%{_libdir}/samba/vfs/virusfilter.so
+%{_libdir}/samba/vfs/widelinks.so
+%{_libdir}/samba/vfs/worm.so
+%{_libdir}/samba/vfs/xattr_tdb.so
 %dir %{_libexecdir}/samba
 %attr(755,root,root) %{_libexecdir}/samba/rpcd_classic
 %attr(755,root,root) %{_libexecdir}/samba/rpcd_epmapper
@@ -1172,7 +1171,6 @@ fi
 %{_mandir}/man8/vfs_btrfs.8*
 %{_mandir}/man8/vfs_cap.8*
 %{_mandir}/man8/vfs_catia.8*
-%{?with_ceph:%{_mandir}/man8/vfs_ceph_snapshots.8*}
 %{_mandir}/man8/vfs_commit.8*
 %{_mandir}/man8/vfs_crossrename.8*
 %{_mandir}/man8/vfs_default_quota.8*
@@ -1221,19 +1219,21 @@ fi
 %if %{with ceph}
 %files vfs-ceph
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/samba/vfs/ceph.so
-%attr(755,root,root) %{_libdir}/samba/vfs/ceph_new.so
+%{_libdir}/samba/vfs/ceph.so
+%{_libdir}/samba/vfs/ceph_new.so
+%{_libdir}/samba/vfs/ceph_snapshots.so
 %{_mandir}/man8/vfs_ceph.8*
 %{_mandir}/man8/vfs_ceph_new.8*
+%{_mandir}/man8/vfs_ceph_snapshots.8*
 %endif
 
 %files vfs-glusterfs
 %defattr(644,root,root,755)
 %if %{with glusterfs}
-%attr(755,root,root) %{_libdir}/samba/vfs/glusterfs.so
+%{_libdir}/samba/vfs/glusterfs.so
 %{_mandir}/man8/vfs_glusterfs.8*
 %endif
-%attr(755,root,root) %{_libdir}/samba/vfs/glusterfs_fuse.so
+%{_libdir}/samba/vfs/glusterfs_fuse.so
 %{_mandir}/man8/vfs_glusterfs_fuse.8*
 
 %files common -f net.lang
@@ -1251,7 +1251,7 @@ fi
 %attr(755,root,root) %{_bindir}/smbpasswd
 %attr(755,root,root) %{_bindir}/testparm
 %dir %{_libdir}/samba/auth
-%attr(755,root,root) %{_libdir}/samba/auth/samba4.so
+%{_libdir}/samba/auth/samba4.so
 %dir %{_datadir}/samba
 %{_mandir}/man1/dbwrap_tool.1*
 %{_mandir}/man1/nmblookup.1*
@@ -1269,8 +1269,8 @@ fi
 %attr(755,root,root) %{_bindir}/tdbbackup
 %attr(755,root,root) %{_bindir}/tdbdump
 %attr(755,root,root) %{_bindir}/tdbtool
-%attr(755,root,root) %{_libdir}/samba/libtalloc.so.*
-%attr(755,root,root) %{_libdir}/samba/libtdb.so.*
+%{_libdir}/samba/libtalloc.so.*
+%{_libdir}/samba/libtdb.so.*
 %{_mandir}/man8/tdbbackup.8*
 %{_mandir}/man8/tdbdump.8*
 %{_mandir}/man8/tdbtool.8*
@@ -1316,26 +1316,26 @@ fi
 %attr(755,root,root) %{_bindir}/samba-log-parser
 %attr(755,root,root) %{_bindir}/wbinfo
 %attr(755,root,root) %{_sbindir}/winbindd
-%attr(755,root,root) /%{_lib}/security/pam_winbind.so
-%attr(755,root,root) /%{_lib}/libnss_winbind.so*
+/%{_lib}/libnss_winbind.so.2
+/%{_lib}/security/pam_winbind.so
 %dir %{_libdir}/samba/krb5
-%attr(755,root,root) %{_libdir}/samba/krb5/winbind_krb5_locator.so
-%attr(755,root,root) %{_libdir}/samba/libidmap-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libnss-info-private-samba.so
+%{_libdir}/samba/krb5/winbind_krb5_locator.so
+%{_libdir}/samba/libidmap-private-samba.so
+%{_libdir}/samba/libnss-info-private-samba.so
 %dir %{_libdir}/samba/idmap
-%attr(755,root,root) %{_libdir}/samba/idmap/ad.so
-%attr(755,root,root) %{_libdir}/samba/idmap/autorid.so
-%attr(755,root,root) %{_libdir}/samba/idmap/hash.so
-%attr(755,root,root) %{_libdir}/samba/idmap/ldap.so
-%attr(755,root,root) %{_libdir}/samba/idmap/rfc2307.so
-%attr(755,root,root) %{_libdir}/samba/idmap/rid.so
-%attr(755,root,root) %{_libdir}/samba/idmap/script.so
-%attr(755,root,root) %{_libdir}/samba/idmap/tdb2.so
+%{_libdir}/samba/idmap/ad.so
+%{_libdir}/samba/idmap/autorid.so
+%{_libdir}/samba/idmap/hash.so
+%{_libdir}/samba/idmap/ldap.so
+%{_libdir}/samba/idmap/rfc2307.so
+%{_libdir}/samba/idmap/rid.so
+%{_libdir}/samba/idmap/script.so
+%{_libdir}/samba/idmap/tdb2.so
 %dir %{_libdir}/samba/nss_info
-%attr(755,root,root) %{_libdir}/samba/nss_info/hash.so
-%attr(755,root,root) %{_libdir}/samba/nss_info/rfc2307.so
-%attr(755,root,root) %{_libdir}/samba/nss_info/sfu20.so
-%attr(755,root,root) %{_libdir}/samba/nss_info/sfu.so
+%{_libdir}/samba/nss_info/hash.so
+%{_libdir}/samba/nss_info/rfc2307.so
+%{_libdir}/samba/nss_info/sfu20.so
+%{_libdir}/samba/nss_info/sfu.so
 %{_mandir}/man1/ntlm_auth.1*
 %{_mandir}/man1/samba-log-parser.1*
 %{_mandir}/man1/wbinfo*.1*
@@ -1370,7 +1370,7 @@ fi
 
 %files -n nss_wins
 %defattr(644,root,root,755)
-%attr(755,root,root) /%{_lib}/libnss_wins.so*
+/%{_lib}/libnss_wins.so.2
 
 %files -n smbget
 %defattr(644,root,root,755)
@@ -1384,174 +1384,194 @@ fi
 %else
 /etc/ld.so.conf.d/samba.conf
 %endif
-%attr(755,root,root) %{_libdir}/libdcerpc-binding.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdcerpc-binding.so.0
-%attr(755,root,root) %{_libdir}/libdcerpc-samr.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdcerpc-samr.so.0
-%attr(755,root,root) %{_libdir}/libdcerpc-server.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdcerpc-server.so.0
-%attr(755,root,root) %{_libdir}/libdcerpc-server-core.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdcerpc-server-core.so.0
-%attr(755,root,root) %{_libdir}/libdcerpc.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdcerpc.so.0
-%attr(755,root,root) %{_libdir}/libndr-krb5pac.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libndr-krb5pac.so.0
-%attr(755,root,root) %{_libdir}/libndr-nbt.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libndr-nbt.so.0
-%attr(755,root,root) %{_libdir}/libndr.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libndr.so.6
-%attr(755,root,root) %{_libdir}/libndr-standard.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libndr-standard.so.0
-%attr(755,root,root) %{_libdir}/libsamba-credentials.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-credentials.so.1
-%attr(755,root,root) %{_libdir}/libsamba-errors.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-errors.so.1
-%attr(755,root,root) %{_libdir}/libsamba-hostconfig.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-hostconfig.so.0
-%attr(755,root,root) %{_libdir}/libsamba-passdb.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-passdb.so.0
-%attr(755,root,root) %{_libdir}/libsamba-policy.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-policy.so.0
-%attr(755,root,root) %{_libdir}/libsamba-util.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamba-util.so.0
-%attr(755,root,root) %{_libdir}/libsamdb.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsamdb.so.0
-%attr(755,root,root) %{_libdir}/libtevent-util.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libtevent-util.so.0
-%attr(755,root,root) %{_libdir}/libnetapi.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libnetapi.so.1
-%attr(755,root,root) %{_libdir}/libsmbconf.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsmbconf.so.0
-%attr(755,root,root) %{_libdir}/libsmbldap.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libsmbldap.so.2
+%{_libdir}/libdcerpc-binding.so.*.*.*
+%ghost %{_libdir}/libdcerpc-binding.so.0
+%{_libdir}/libdcerpc-samr.so.*.*.*
+%ghost %{_libdir}/libdcerpc-samr.so.0
+%{_libdir}/libdcerpc-server.so.*.*.*
+%ghost %{_libdir}/libdcerpc-server.so.0
+%{_libdir}/libdcerpc-server-core.so.*.*.*
+%ghost %{_libdir}/libdcerpc-server-core.so.0
+%{_libdir}/libdcerpc.so.*.*.*
+%ghost %{_libdir}/libdcerpc.so.0
+%{_libdir}/libndr-krb5pac.so.*.*.*
+%ghost %{_libdir}/libndr-krb5pac.so.0
+%{_libdir}/libndr-nbt.so.*.*.*
+%ghost %{_libdir}/libndr-nbt.so.0
+%{_libdir}/libndr.so.*.*.*
+%ghost %{_libdir}/libndr.so.6
+%{_libdir}/libndr-standard.so.*.*.*
+%ghost %{_libdir}/libndr-standard.so.0
+%{_libdir}/libsamba-credentials.so.*.*.*
+%ghost %{_libdir}/libsamba-credentials.so.1
+%{_libdir}/libsamba-errors.so.*.*.*
+%ghost %{_libdir}/libsamba-errors.so.1
+%{_libdir}/libsamba-hostconfig.so.*.*.*
+%ghost %{_libdir}/libsamba-hostconfig.so.0
+%{_libdir}/libsamba-passdb.so.*.*.*
+%ghost %{_libdir}/libsamba-passdb.so.0
+%{_libdir}/libsamba-policy.so.*.*.*
+%ghost %{_libdir}/libsamba-policy.so.0
+%{_libdir}/libsamba-util.so.*.*.*
+%ghost %{_libdir}/libsamba-util.so.0
+%{_libdir}/libsamdb.so.*.*.*
+%ghost %{_libdir}/libsamdb.so.0
+%{_libdir}/libtevent-util.so.*.*.*
+%ghost %{_libdir}/libtevent-util.so.0
+%{_libdir}/libnetapi.so.*.*.*
+%ghost %{_libdir}/libnetapi.so.1
+%{_libdir}/libsmbconf.so.*.*.*
+%ghost %{_libdir}/libsmbconf.so.0
+%{_libdir}/libsmbldap.so.*.*.*
+%ghost %{_libdir}/libsmbldap.so.2
 %dir %{_libdir}/samba
 
 %if %{without replace}
-%attr(755,root,root) %{_libdir}/samba/libreplace-private-samba.so
+%{_libdir}/samba/libreplace-private-samba.so
 %endif
 %if %{without system_heimdal}
-%attr(755,root,root) %{_libdir}/samba/libasn1-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcom-err-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgssapi-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libhcrypto-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libhdb-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libheimbase-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libheimntlm-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libhx509-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libkdc-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libkrb5-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libroken-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libwind-private-samba.so
+%{_libdir}/samba/libasn1-private-samba.so
+%{_libdir}/samba/libcom-err-private-samba.so
+%{_libdir}/samba/libgssapi-private-samba.so
+%{_libdir}/samba/libhcrypto-private-samba.so
+%{_libdir}/samba/libhdb-private-samba.so
+%{_libdir}/samba/libheimbase-private-samba.so
+%{_libdir}/samba/libheimntlm-private-samba.so
+%{_libdir}/samba/libhx509-private-samba.so
+%{_libdir}/samba/libkdc-private-samba.so
+%{_libdir}/samba/libkrb5-private-samba.so
+%{_libdir}/samba/libroken-private-samba.so
+%{_libdir}/samba/libwind-private-samba.so
 %endif
-%attr(755,root,root) %{_libdir}/samba/libad-claims-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libaddns-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libads-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libasn1util-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libauth4-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libauthkrb5-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libauth-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libauth-unix-token-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libauthn-policy-util-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libCHARSET3-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcliauth-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libclidns-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-cldap-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-ldap-common-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-ldap-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-nbt-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-smb-common-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcli-spoolss-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcluster-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcmdline-contexts-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcmdline-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libcommon-auth-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libctdb-event-client-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdb-glue-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdcerpc-pkt-auth-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdbwrap-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdcerpc-samba-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdcerpc-samba4-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdfs-server-ad-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdnsserver-common-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdsdb-garbage-collect-tombstones-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libdsdb-module-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libevents-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libflag-mapping-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgenrand-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgensec-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgpext-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgpo-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgse-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libgss-preauth-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libHDB-SAMBA4-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libhttp-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libinterfaces-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libiov-buf-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libkrb5samba-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libldbsamba-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/liblibcli-lsa3-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/liblibcli-netlogon3-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/liblibsmb-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libLIBWBCLIENT-OLD-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libmessages-dgm-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libmessages-util-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libMESSAGING-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libMESSAGING-SEND-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libmscat-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libmsghdr-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libmsrpc3-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libndr-samba-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libndr-samba4-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libnetif-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libnet-keytab-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libnpa-tstream-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libpac-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libposix-eadb-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libprinter-driver-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libprinting-migrate-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libprocess-model-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libquic-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libREG-FULL-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libregistry-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libRPC-SERVER-LOOP-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libRPC-WORKER-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba3-util-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-cluster-support-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-debug-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-modules-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-net-join.cpython-3*-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-net-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-python.cpython-3*-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-security-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-security-trusts-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamba-sockets-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsamdb-common-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libscavenge-dns-records-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsecrets3-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libserver-id-db-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libserver-role-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libservice-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libshares-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsmbclient-raw-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsmbd-base-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsmbd-shim-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsmbldaphelper-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsmbpasswdparser-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsocket-blocking-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libstable-sort-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libsys-rw-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libtalloc-report-printf-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libtalloc-report-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libtdb-wrap-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libtime-basic-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libutil-crypt-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libutil-reg-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libutil-setid-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libutil-tdb-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libxattr-tdb-private-samba.so
+%{_libdir}/samba/libad-claims-private-samba.so
+%{_libdir}/samba/libaddns-private-samba.so
+%{_libdir}/samba/libads-private-samba.so
+%{_libdir}/samba/libasn1util-private-samba.so
+%{_libdir}/samba/libauth4-private-samba.so
+%{_libdir}/samba/libauthkrb5-private-samba.so
+%{_libdir}/samba/libauth-private-samba.so
+%{_libdir}/samba/libauth-unix-token-private-samba.so
+%{_libdir}/samba/libauthn-policy-util-private-samba.so
+%{_libdir}/samba/libCHARSET3-private-samba.so
+%{_libdir}/samba/libcliauth-private-samba.so
+%{_libdir}/samba/libclidns-private-samba.so
+%{_libdir}/samba/libcli-cldap-private-samba.so
+%{_libdir}/samba/libcli-ldap-common-private-samba.so
+%{_libdir}/samba/libcli-ldap-private-samba.so
+%{_libdir}/samba/libcli-nbt-private-samba.so
+%{_libdir}/samba/libcli-smb-common-private-samba.so
+%{_libdir}/samba/libcli-spoolss-private-samba.so
+%{_libdir}/samba/libcluster-private-samba.so
+%{_libdir}/samba/libcmdline-contexts-private-samba.so
+%{_libdir}/samba/libcmdline-private-samba.so
+%{_libdir}/samba/libcommon-auth-private-samba.so
+%{_libdir}/samba/libctdb-event-client-private-samba.so
+%{_libdir}/samba/libdb-glue-private-samba.so
+%{_libdir}/samba/libdcerpc-pkt-auth-private-samba.so
+%{_libdir}/samba/libdbwrap-private-samba.so
+%{_libdir}/samba/libdcerpc-samba-private-samba.so
+%{_libdir}/samba/libdcerpc-samba4-private-samba.so
+%{_libdir}/samba/libdfs-server-ad-private-samba.so
+%{_libdir}/samba/libdnsserver-common-private-samba.so
+%{_libdir}/samba/libdsdb-garbage-collect-tombstones-private-samba.so
+%{_libdir}/samba/libdsdb-module-private-samba.so
+%{_libdir}/samba/libevents-private-samba.so
+%{_libdir}/samba/libflag-mapping-private-samba.so
+%{_libdir}/samba/libgenrand-private-samba.so
+%{_libdir}/samba/libgensec-private-samba.so
+%{_libdir}/samba/libgpext-private-samba.so
+%{_libdir}/samba/libgpo-private-samba.so
+%{_libdir}/samba/libgse-private-samba.so
+%{_libdir}/samba/libgss-preauth-private-samba.so
+%{_libdir}/samba/libHDB-SAMBA4-private-samba.so
+%{_libdir}/samba/libhttp-private-samba.so
+%{_libdir}/samba/libinterfaces-private-samba.so
+%{_libdir}/samba/libiov-buf-private-samba.so
+%{_libdir}/samba/libkrb5samba-private-samba.so
+%{_libdir}/samba/libldbsamba-private-samba.so
+%{_libdir}/samba/liblibcli-lsa3-private-samba.so
+%{_libdir}/samba/liblibcli-netlogon3-private-samba.so
+%{_libdir}/samba/liblibsmb-private-samba.so
+%{_libdir}/samba/libLIBWBCLIENT-OLD-private-samba.so
+%{_libdir}/samba/libmessages-dgm-private-samba.so
+%{_libdir}/samba/libmessages-util-private-samba.so
+%{_libdir}/samba/libMESSAGING-private-samba.so
+%{_libdir}/samba/libMESSAGING-SEND-private-samba.so
+%{_libdir}/samba/libmscat-private-samba.so
+%{_libdir}/samba/libmsghdr-private-samba.so
+%{_libdir}/samba/libmsrpc3-private-samba.so
+%{_libdir}/samba/libndr-samba-private-samba.so
+%{_libdir}/samba/libndr-samba4-private-samba.so
+%{_libdir}/samba/libnetif-private-samba.so
+%{_libdir}/samba/libnet-keytab-private-samba.so
+%{_libdir}/samba/libnpa-tstream-private-samba.so
+%{_libdir}/samba/libpac-private-samba.so
+%{_libdir}/samba/libposix-eadb-private-samba.so
+%{_libdir}/samba/libprinter-driver-private-samba.so
+%{_libdir}/samba/libprinting-migrate-private-samba.so
+%{_libdir}/samba/libprocess-model-private-samba.so
+%{_libdir}/samba/libquic-private-samba.so
+%{_libdir}/samba/libREG-FULL-private-samba.so
+%{_libdir}/samba/libregistry-private-samba.so
+%{_libdir}/samba/libRPC-SERVER-LOOP-private-samba.so
+%{_libdir}/samba/libRPC-WORKER-private-samba.so
+%{_libdir}/samba/libsamba3-util-private-samba.so
+%{_libdir}/samba/libsamba-cluster-support-private-samba.so
+%{_libdir}/samba/libsamba-debug-private-samba.so
+%{_libdir}/samba/libsamba-modules-private-samba.so
+%{_libdir}/samba/libsamba-net-join.cpython-3*-private-samba.so
+%{_libdir}/samba/libsamba-net-private-samba.so
+%{_libdir}/samba/libsamba-python.cpython-3*-private-samba.so
+%{_libdir}/samba/libsamba-security-private-samba.so
+%{_libdir}/samba/libsamba-security-trusts-private-samba.so
+%{_libdir}/samba/libsamba-sockets-private-samba.so
+%{_libdir}/samba/libsamdb-common-private-samba.so
+%{_libdir}/samba/libscavenge-dns-records-private-samba.so
+%{_libdir}/samba/libsecrets3-private-samba.so
+%{_libdir}/samba/libserver-id-db-private-samba.so
+%{_libdir}/samba/libserver-role-private-samba.so
+%{_libdir}/samba/libservice-private-samba.so
+%{_libdir}/samba/libshares-private-samba.so
+%{_libdir}/samba/libsmbclient-raw-private-samba.so
+%{_libdir}/samba/libsmbd-base-private-samba.so
+%{_libdir}/samba/libsmbd-shim-private-samba.so
+%{_libdir}/samba/libsmbldaphelper-private-samba.so
+%{_libdir}/samba/libsmbpasswdparser-private-samba.so
+%{_libdir}/samba/libsocket-blocking-private-samba.so
+%{_libdir}/samba/libstable-sort-private-samba.so
+%{_libdir}/samba/libsys-rw-private-samba.so
+%{_libdir}/samba/libtalloc-report-printf-private-samba.so
+%{_libdir}/samba/libtalloc-report-private-samba.so
+%{_libdir}/samba/libtdb-wrap-private-samba.so
+%{_libdir}/samba/libtime-basic-private-samba.so
+%{_libdir}/samba/libutil-crypt-private-samba.so
+%{_libdir}/samba/libutil-reg-private-samba.so
+%{_libdir}/samba/libutil-setid-private-samba.so
+%{_libdir}/samba/libutil-tdb-private-samba.so
+%{_libdir}/samba/libxattr-tdb-private-samba.so
 
 %files devel
 %defattr(644,root,root,755)
+%{_libdir}/libdcerpc-binding.so
+%{_libdir}/libdcerpc-samr.so
+%{_libdir}/libdcerpc-server.so
+%{_libdir}/libdcerpc-server-core.so
+%{_libdir}/libdcerpc.so
+%{_libdir}/libndr-krb5pac.so
+%{_libdir}/libndr-nbt.so
+%{_libdir}/libndr.so
+%{_libdir}/libndr-standard.so
+%{_libdir}/libnetapi.so
+%{_libdir}/libsamba-credentials.so
+%{_libdir}/libsamba-errors.so
+%{_libdir}/libsamba-hostconfig.so
+%{_libdir}/libsamba-passdb.so
+%{_libdir}/libsamba-policy.so
+%{_libdir}/libsamba-util.so
+%{_libdir}/libsamdb.so
+%{_libdir}/libsmbconf.so
+%{_libdir}/libsmbldap.so
+%{_libdir}/libtevent-util.so
 %{_includedir}/samba-4.0/charset.h
 %dir %{_includedir}/samba-4.0/core
 %{_includedir}/samba-4.0/core/doserr.h
@@ -1640,26 +1660,6 @@ fi
 %{_includedir}/samba-4.0/smbconf.h
 %{_includedir}/samba-4.0/smb_ldap.h
 %{_includedir}/samba-4.0/smbldap.h
-%attr(755,root,root) %{_libdir}/libdcerpc-binding.so
-%attr(755,root,root) %{_libdir}/libdcerpc-samr.so
-%attr(755,root,root) %{_libdir}/libdcerpc-server.so
-%attr(755,root,root) %{_libdir}/libdcerpc-server-core.so
-%attr(755,root,root) %{_libdir}/libdcerpc.so
-%attr(755,root,root) %{_libdir}/libndr-krb5pac.so
-%attr(755,root,root) %{_libdir}/libndr-nbt.so
-%attr(755,root,root) %{_libdir}/libndr.so
-%attr(755,root,root) %{_libdir}/libndr-standard.so
-%attr(755,root,root) %{_libdir}/libnetapi.so
-%attr(755,root,root) %{_libdir}/libsamba-credentials.so
-%attr(755,root,root) %{_libdir}/libsamba-errors.so
-%attr(755,root,root) %{_libdir}/libsamba-hostconfig.so
-%attr(755,root,root) %{_libdir}/libsamba-passdb.so
-%attr(755,root,root) %{_libdir}/libsamba-policy.so
-%attr(755,root,root) %{_libdir}/libsamba-util.so
-%attr(755,root,root) %{_libdir}/libsamdb.so
-%attr(755,root,root) %{_libdir}/libsmbconf.so
-%attr(755,root,root) %{_libdir}/libsmbldap.so
-%attr(755,root,root) %{_libdir}/libtevent-util.so
 %{_pkgconfigdir}/dcerpc.pc
 %{_pkgconfigdir}/dcerpc_samr.pc
 %{_pkgconfigdir}/dcerpc_server.pc
@@ -1686,11 +1686,11 @@ fi
 %dir %{py3_sitedir}/samba
 %{py3_sitedir}/samba/*.py
 %{py3_sitedir}/samba/__pycache__
-%attr(755,root,root) %{py3_sitedir}/samba/*.so
+%{py3_sitedir}/samba/*.so
 %dir %{py3_sitedir}/samba/dcerpc
 %{py3_sitedir}/samba/dcerpc/*.py
 %{py3_sitedir}/samba/dcerpc/__pycache__
-%attr(755,root,root) %{py3_sitedir}/samba/dcerpc/*.so
+%{py3_sitedir}/samba/dcerpc/*.so
 %dir %{py3_sitedir}/samba/domain
 %{py3_sitedir}/samba/domain/*.py
 %{py3_sitedir}/samba/domain/__pycache__
@@ -1751,7 +1751,7 @@ fi
 %dir %{py3_sitedir}/samba/samba3
 %{py3_sitedir}/samba/samba3/*.py
 %{py3_sitedir}/samba/samba3/__pycache__
-%attr(755,root,root) %{py3_sitedir}/samba/samba3/*.so
+%{py3_sitedir}/samba/samba3/*.so
 %dir %{py3_sitedir}/samba/subunit
 %{py3_sitedir}/samba/subunit/*.py
 %{py3_sitedir}/samba/subunit/__pycache__
@@ -1789,10 +1789,10 @@ fi
 %{py3_sitedir}/samba/tests/varlink/*.py
 %{py3_sitedir}/samba/tests/varlink/__pycache__
 %if %{without system_libs}
-%attr(755,root,root) %{py3_sitedir}/ldb.so
-%attr(755,root,root) %{py3_sitedir}/talloc.so
-%attr(755,root,root) %{py3_sitedir}/tdb.so
-%attr(755,root,root) %{py3_sitedir}/_tevent.so
+%{py3_sitedir}/ldb.so
+%{py3_sitedir}/talloc.so
+%{py3_sitedir}/tdb.so
+%{py3_sitedir}/_tevent.so
 %endif
 
 %files test
@@ -1802,8 +1802,8 @@ fi
 %attr(755,root,root) %{_bindir}/masktest
 %attr(755,root,root) %{_bindir}/ndrdump
 %attr(755,root,root) %{_bindir}/smbtorture
-%attr(755,root,root) %{_libdir}/samba/libdlz-bind9-for-torture-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libtorture-private-samba.so
+%{_libdir}/samba/libdlz-bind9-for-torture-private-samba.so
+%{_libdir}/samba/libtorture-private-samba.so
 %{_mandir}/man1/gentest.1*
 %{_mandir}/man1/locktest.1*
 %{_mandir}/man1/masktest.1*
@@ -1812,14 +1812,16 @@ fi
 
 %files -n libsmbclient
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libsmbclient.so.*
-%attr(755,root,root) %{_libdir}/libwbclient.so.*
+%{_libdir}/libsmbclient.so.*.*.*
+%ghost %{_libdir}/libsmbclient.so.0
+%{_libdir}/libwbclient.so.*.*
+%ghost %{_libdir}/libwbclient.so.0
 %{_mandir}/man7/libsmbclient.7*
 
 %files -n libsmbclient-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libsmbclient.so
-%attr(755,root,root) %{_libdir}/libwbclient.so
+%{_libdir}/libsmbclient.so
+%{_libdir}/libwbclient.so
 %dir %{_includedir}/samba-4.0
 %{_includedir}/samba-4.0/libsmbclient.h
 %{_includedir}/samba-4.0/wbclient.h
@@ -1945,14 +1947,16 @@ fi
 
 %files -n ldb
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libldb.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libldb.so.2
-%attr(755,root,root) %{_libdir}/samba/libldb-key-value-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libldb-tdb-err-map-private-samba.so
-%attr(755,root,root) %{_libdir}/samba/libldb-tdb-int-private-samba.so
-%{?with_lmdb:%attr(755,root,root) %{_libdir}/samba/libldb-mdb-int-private-samba.so}
+%{_libdir}/libldb.so.*.*.*
+%ghost %{_libdir}/libldb.so.2
+%{_libdir}/samba/libldb-key-value-private-samba.so
+%{_libdir}/samba/libldb-tdb-err-map-private-samba.so
+%{_libdir}/samba/libldb-tdb-int-private-samba.so
+%if %{with lmdb}
+%{_libdir}/samba/libldb-mdb-int-private-samba.so
+%endif
 %dir %{_libdir}/samba/ldb
-%attr(755,root,root) %{_libdir}/samba/ldb/*.so
+%{_libdir}/samba/ldb/*.so
 
 %files -n ldb-tools
 %defattr(644,root,root,755)
@@ -1962,7 +1966,7 @@ fi
 %attr(755,root,root) %{_bindir}/ldbmodify
 %attr(755,root,root) %{_bindir}/ldbrename
 %attr(755,root,root) %{_bindir}/ldbsearch
-%attr(755,root,root) %{_libdir}/samba/libldb-cmdline-private-samba.so
+%{_libdir}/samba/libldb-cmdline-private-samba.so
 %{_mandir}/man1/ldbadd.1*
 %{_mandir}/man1/ldbdel.1*
 %{_mandir}/man1/ldbedit.1*
@@ -1972,7 +1976,7 @@ fi
 
 %files -n ldb-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libldb.so
+%{_libdir}/libldb.so
 %{_includedir}/samba-4.0/ldb_module.h
 %{_includedir}/samba-4.0/ldb_handlers.h
 %{_includedir}/samba-4.0/ldb_errors.h
@@ -1983,7 +1987,7 @@ fi
 
 %files -n python3-ldb
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/samba/libpyldb-util.cpython-3*-private-samba.so
-%attr(755,root,root) %{py3_sitedir}/ldb.cpython-*.so
+%{_libdir}/samba/libpyldb-util.cpython-3*-private-samba.so
+%{py3_sitedir}/ldb.cpython-*.so
 %{py3_sitedir}/_ldb_text.py
 %{py3_sitedir}/__pycache__/_ldb_text.cpython-*.py[co]
